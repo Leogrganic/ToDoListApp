@@ -1,0 +1,77 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoListApp.MainPage"
+             Title="To-Do Lista">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Naslov -->
+            <Label Text="Moja To-Do Lista" 
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Unos naslova zadatka -->
+            <Entry x:Name="taskEntry"
+                   Placeholder="Unesi naslov zadatka..."
+                   BackgroundColor="#F1F1F1"
+                   TextColor="Black"/>
+
+            <!-- Unos opisa -->
+            <Editor x:Name="taskDescription"
+                    Placeholder="Opis zadatka..."
+                    AutoSize="TextChanges"
+                    HeightRequest="100"
+                    BackgroundColor="#F1F1F1"
+                    TextColor="Black"/>
+
+            <!-- Odabir važnosti -->
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <Label Text="Važnost:" VerticalOptions="Center" />
+                <Picker x:Name="importancePicker" Title="Odaberi važnost">
+                    <Picker.Items>
+                        <x:String>Niska</x:String>
+                        <x:String>Srednja</x:String>
+                        <x:String>Visoka</x:String>
+                    </Picker.Items>
+                </Picker>
+            </StackLayout>
+
+            <!-- Odabir datuma -->
+            <DatePicker x:Name="dueDatePicker"
+                        Format="dd.MM.yyyy"
+                        xmlns:sys="clr-namespace:System;assembly=mscorlib"/>
+
+            <!-- Gumb za dodavanje -->
+            <Button Text="Dodaj zadatak"
+                    BackgroundColor="#5D3FD3"
+                    TextColor="White"
+                    Clicked="OnAddTaskClicked"/>
+
+            <BoxView HeightRequest="1" BackgroundColor="#CCCCCC"/>
+
+            <!-- Lista zadataka -->
+            <CollectionView x:Name="taskList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" CornerRadius="12" Margin="0,5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="18"/>
+                                <Label Text="{Binding Description}" FontSize="14"/>
+                                <Label Text="{Binding DueDate, StringFormat='Do: {0:dd.MM.yyyy}'}" FontSize="12"/>
+                                <Button Text="Obriši" 
+                                        Clicked="OnDeleteTaskClicked" 
+                                        CommandParameter="{Binding .}"
+                            BorderColor="{Binding BorderColor}"
+       BackgroundColor="White"
+                                        CornerRadius="10"
+                                        HeightRequest="35"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
